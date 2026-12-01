@@ -9,6 +9,8 @@ import { AgentFlowPreview } from "@/app/components/AgentFlowPreview";
 import { SiteFooter } from "@/app/components/SiteFooter";
 
 const AGENT_STUDIO_URL = "https://agents.suedeai.ai";
+// The product's own home page, where the root of agents.suedeai.ai redirects.
+const AGENT_STUDIO_HOME = "https://suedeai.app/";
 
 const EXAMPLE_DOMAIN = "suedeai.ai";
 
@@ -772,10 +774,16 @@ export default function Home() {
                 </h3>
                 <p className="mt-2 text-muted">
                   Run an audit, then scan for mentions and hit &quot;Build this agent&quot; on
-                  the results. It creates a real flow in Suede Agent Studio, an actual Claude
-                  call that drafts the reply, seeded from the thread you found. Scanning and
-                  posting still happen by hand; there&apos;s no node yet that can search or post
-                  to social platforms.
+                  the results. It creates a real flow in{" "}
+                  <a
+                    href={AGENT_STUDIO_HOME}
+                    className="text-accent-strong underline underline-offset-4 transition hover:text-accent"
+                  >
+                    Suede Agent Studio
+                  </a>
+                  , an actual Claude call that drafts the reply, seeded from the thread you found.
+                  Scanning and posting still happen by hand; there&apos;s no node yet that can
+                  search or post to social platforms.
                 </p>
                 <a
                   href="#audit-form"
