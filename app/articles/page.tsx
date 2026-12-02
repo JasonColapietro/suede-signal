@@ -214,8 +214,11 @@ export default function ArticlesIndex() {
           <a href="https://suedeai.agency/assessment" className={inlineLink}>
             Suede assessment
           </a>{" "}
-          covers technical SEO, AI visibility and web development for Palm Beach County
-          businesses.
+          covers{" "}
+          <a href="https://suedeai.agency/services/technical-seo" className={inlineLink}>
+            technical SEO
+          </a>
+          , AI visibility and web development for Palm Beach County businesses.
         </p>
       </section>
 

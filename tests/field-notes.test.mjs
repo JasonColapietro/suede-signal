@@ -145,3 +145,20 @@ test("field note Place schema stays at city level", () => {
     }
   }
 });
+
+test("technical SEO links the agency service where Signal copy names Suede's work (SEO spec WP1)", () => {
+  const SERVICE = "https://suedeai.agency/services/technical-seo";
+  const audit = articles.find((a) => a.slug === "palm-beach-county-ai-signal-audit");
+  assert.ok(audit, "palm-beach-county-ai-signal-audit is missing");
+  assert.equal(
+    audit.body.split(`deeper work across [technical SEO](${SERVICE}), local entity data`).length - 1,
+    1,
+    "the audit note's next step should link technical SEO once",
+  );
+  const index = readFileSync(join(ROOT, "app", "articles", "page.tsx"), "utf8");
+  assert.match(
+    index,
+    /covers\{" "\}\s*<a href="https:\/\/suedeai\.agency\/services\/technical-seo" className=\{inlineLink\}>\s*technical SEO\s*<\/a>/,
+    "/articles should link technical SEO where the Suede assessment line names it",
+  );
+});
