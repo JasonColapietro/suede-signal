@@ -8,9 +8,10 @@ import { Marquee } from "@/app/components/Marquee";
 import { AgentFlowPreview } from "@/app/components/AgentFlowPreview";
 import { SiteFooter } from "@/app/components/SiteFooter";
 
-const AGENT_STUDIO_URL = "https://agents.suedeai.ai";
-// The product's own home page, where the root of agents.suedeai.ai redirects.
-const AGENT_STUDIO_HOME = "https://suedeai.app/";
+// Suede Agent Studio's home page: agents.suedeai.ai and suedeai.ai/agents both
+// redirect here, so link it directly.
+const AGENT_STUDIO_URL = "https://suedeai.app/";
+const AGENT_STUDIO_HOME = AGENT_STUDIO_URL;
 
 const EXAMPLE_DOMAIN = "suedeai.ai";
 
@@ -449,28 +450,177 @@ function MentionWatch({ brand }: { brand: string }) {
 
 const FAQS = [
   {
-    q: "What does Suede Signal actually check?",
-    a: "Up to 22 deterministic checks across five lanes: whether AI crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) can read your site, whether llms.txt exists, metadata and Open Graph quality, JSON-LD structured data, passage-level citability, and trust signals like about pages and freshness markup.",
+    q: "What does the Suede Signal AI crawler checker test?",
+    a: "Up to 22 deterministic checks across five weighted lanes: AI crawler access in robots.txt and llms.txt, metadata and sharing tags, JSON-LD structured data, passage-level citability, and trust signals such as about pages, contact routes and freshness markup. Every failed check comes with the repair.",
   },
   {
-    q: "Why does AI visibility matter?",
-    a: "A growing share of product discovery now starts in ChatGPT, Claude, Perplexity, and Google AI Overviews instead of a search results page. If the engines can't read your site, or can't find a citable passage on it, you don't exist in the answer.",
+    q: "Which AI crawlers does it check in robots.txt?",
+    a: "Five crawlers that feed search and answer engines: Googlebot (Google Search and AI Overviews), Bingbot (Bing and the answers built on its index), OAI-SearchBot (ChatGPT search), Claude-SearchBot (Claude's search index) and PerplexityBot (Perplexity answers). The checker reads the robots.txt rules that apply to the exact page you submit.",
   },
   {
-    q: "Is my data stored?",
-    a: "No. Each audit runs read-only against your public pages at request time. Nothing is saved on our side.",
+    q: "Does blocking GPTBot remove my site from ChatGPT search?",
+    a: "No. GPTBot is OpenAI's training crawler. ChatGPT search uses OAI-SearchBot. You can disallow GPTBot to decline model training and still allow OAI-SearchBot so your pages stay eligible for ChatGPT search answers. Anthropic splits ClaudeBot (training) from Claude-SearchBot (search) the same way.",
+  },
+  {
+    q: "What is llms.txt and does the checker look for it?",
+    a: "llms.txt is a Markdown file at the root of your domain that gives AI systems a short summary of the site and links to its most useful pages. The checker requests /llms.txt on the final origin and passes the check when it finds one.",
+  },
+  {
+    q: "Is an AI crawler check the same as a GEO audit?",
+    a: "It is the first layer of one. Generative engine optimization starts with crawler access, metadata, schema and citable passages, which is what Suede Signal grades. A full-stack GEO engagement adds content, entity work and citation tracking across the engines, which is what Suede GEO and the Suede SEO practice deliver.",
   },
   {
     q: "How is this different from an SEO audit?",
-    a: "Classic SEO optimizes for ranked links. AI visibility optimizes for being quoted in an answer: crawler permissions, entity schema, question-shaped headings, and direct extractable passages. Some checks overlap; the intent doesn't.",
+    a: "Classic SEO optimizes for ranked links. AI search visibility optimizes for being quoted in an answer: crawler permissions, entity schema, question-shaped headings and direct, extractable passages. The two share a technical base, so a clean crawler check strengthens both.",
   },
   {
-    q: "Can I compare against competitors?",
-    a: "Yes. Add up to two competitor URLs and you get a lane-by-lane comparison showing exactly where you lead and where you're losing the answer.",
+    q: "Can I compare my site against competitors?",
+    a: "Yes. Add up to two competitor URLs and you get a lane-by-lane table showing where you lead and where a competitor's site is easier for AI engines to read.",
   },
   {
-    q: "Can I automate Mention Watch instead of doing it by hand?",
-    a: "Partly. After a scan, \"Build this agent\" creates a real agent in Suede Agent Studio, our visual agent builder. It drafts the reply with an actual Claude call instead of a template, seeded from the thread you found. Scanning and posting still happen by hand; Agent Studio doesn't yet have a node that can search social platforms or post to them.",
+    q: "Is my data stored?",
+    a: "No. Each audit runs read-only against your public pages at request time. Your score history stays in your own browser.",
+  },
+  {
+    q: "Can Mention Watch run as an agent?",
+    a: "Yes. After a scan, \"Build this agent\" creates a reply-drafting agent in Suede Agent Studio that writes each draft with a live Claude call, seeded from the thread you found. You review every draft and post it yourself.",
+  },
+];
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://signal.suedeai.ai/#faq",
+  isPartOf: { "@id": "https://signal.suedeai.ai/#website" },
+  publisher: { "@id": "https://suedeai.ai/#organization" },
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+// What each audit lane tests, mirroring lib/audit.ts (weights and check labels).
+const LANES_EXPLAINED = [
+  {
+    lane: "AI Crawler Access",
+    weight: 25,
+    tests: "robots.txt rules for Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot on the audited path, plus llms.txt at the root.",
+    why: "A blocked crawler never reads the page, so nothing else on it can be quoted.",
+  },
+  {
+    lane: "Metadata & Sharing",
+    weight: 20,
+    tests: "Title tag length, meta description length, canonical URL, Open Graph tags and HTTPS.",
+    why: "These are the labels engines use to name, dedupe and preview your page.",
+  },
+  {
+    lane: "Structured Data",
+    weight: 20,
+    tests: "JSON-LD present, an Organization or Person entity, and FAQPage schema.",
+    why: "Schema states who you are and which answers the page holds, in a format machines parse directly.",
+  },
+  {
+    lane: "Citability",
+    weight: 25,
+    tests: "One clear H1, two or more H2 sections, 300+ words, lists or tables, and question-form headings.",
+    why: "Answer engines lift self-contained passages. Structure is what makes a passage liftable.",
+  },
+  {
+    lane: "Trust Signals",
+    weight: 10,
+    tests: "A linked about page, a visible contact method, and dates or freshness markup.",
+    why: "Engines weigh who stands behind a claim and how current it is.",
+  },
+];
+
+const CRAWLERS = [
+  { bot: "Googlebot", powers: "Google Search, including AI Overviews and AI Mode" },
+  { bot: "Bingbot", powers: "Bing search and the AI answers built on the Bing index" },
+  { bot: "OAI-SearchBot", powers: "ChatGPT search results and citations" },
+  { bot: "Claude-SearchBot", powers: "Claude's search index for cited answers" },
+  { bot: "PerplexityBot", powers: "Perplexity's search index and linked answers" },
+];
+
+const ROBOTS_EXAMPLE = `# Keep answer engines able to read and cite you
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Optional: decline model training without leaving AI search
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://www.example.com/sitemap.xml`;
+
+const FIX_STEPS = [
+  {
+    title: "Open robots.txt to the search crawlers",
+    body: "Remove any Disallow rule that covers your public pages for Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot or PerplexityBot. Decide training bots such as GPTBot and ClaudeBot separately.",
+  },
+  {
+    title: "Publish llms.txt",
+    body: "Add a Markdown file at /llms.txt with a one-paragraph summary of the business and links to your key service, pricing and about pages.",
+  },
+  {
+    title: "Declare your entity in JSON-LD",
+    body: "Add Organization (or Person) schema with name, url, logo and sameAs profiles, and FAQPage schema wherever the page shows questions and answers.",
+  },
+  {
+    title: "Fix titles, descriptions and canonicals",
+    body: "Give every page a unique 15 to 70 character title, a 50 to 160 character description, a self-referencing canonical and Open Graph tags.",
+  },
+  {
+    title: "Structure pages for quoting",
+    body: "Use one H1, question-form H2s, and a direct two-to-three sentence answer under each one. Serve that text in the HTML, not only after JavaScript runs.",
+  },
+  {
+    title: "Show who stands behind the page",
+    body: "Link an about page, show a contact method, and mark publish and update dates so engines can judge freshness.",
+  },
+];
+
+// Main Suede sites, each verified HTTP 200 on 2026-12-04. suedeai.ai/seo and
+// suedeai.ai/agents redirect to suedeai.agency and suedeai.app, so those final
+// URLs are linked directly.
+const MAIN_SITE_LINKS = [
+  {
+    href: "https://suedeai.ai/",
+    label: "Suede: AI engineering, GEO and AI search visibility",
+    body: "The company behind Suede Signal, Suede SEO and Suede Agent Studio.",
+  },
+  {
+    href: "https://suedeai.ai/geo",
+    label: "Suede GEO: generative engine optimization",
+    body: "Full-stack GEO that takes a site from crawlable to cited across ChatGPT, Claude, Perplexity and Google AI Overviews.",
+  },
+  {
+    href: "https://suedeai.agency/",
+    label: "Suede SEO: AI SEO and GEO agency",
+    body: "The West Palm Beach practice that implements every fix this checker lists.",
+  },
+  {
+    href: "https://suedeai.agency/services/technical-seo",
+    label: "Technical SEO audits and implementation",
+    body: "robots.txt, sitemaps, canonicals, rendering and schema, fixed in your codebase.",
+  },
+  {
+    href: "https://suedeai.app/seo-audit",
+    label: "Free website audit in Suede Agent Studio",
+    body: "Audit your own site or a prospect's, then save the report and send it.",
+  },
+  {
+    href: "https://suedeai.app/",
+    label: "Suede Agent Studio: AI agents and CRM",
+    body: "Run follow-up, reporting and outreach as agents that work while you sleep.",
   },
 ];
 
@@ -531,7 +681,11 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pb-24">
+    <main className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+      />
       <header className="mt-6 flex items-center justify-between rounded-full border border-border bg-surface px-6 py-4 shadow-sm">
         <span className="flex items-center gap-2 font-bold tracking-tight text-foreground">
           <span
@@ -559,20 +713,20 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative pt-16 pb-12 text-center">
+      <section className="relative mx-auto max-w-3xl pt-12 pb-8 text-center sm:pt-16">
         <OrbitIcons />
         <span className="relative inline-block rounded-full border border-border bg-surface px-4 py-1.5 text-sm text-muted shadow-sm">
           <span className="font-semibold text-accent-strong">Free</span> AI crawler readiness check
         </span>
         <h1 className="relative mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Make your site legible
+          AI crawler checker
           <br />
-          <span className="text-accent">to AI answer engines</span>
+          <span className="text-accent">for AI search visibility</span>
         </h1>
         <p className="relative mx-auto mt-5 max-w-xl text-lg text-muted">
-          ChatGPT, Claude, and Perplexity are the new front page. Paste your URL and get a graded
-          readiness report in seconds: what the engines can read, what&apos;s missing, and exactly what to
-          fix.
+          Test your robots.txt against the crawlers behind Google AI Overviews, ChatGPT search,
+          Claude and Perplexity, then check llms.txt, schema and citability. Get an A–F grade and
+          a ranked fix list in seconds.
         </p>
 
         <form
@@ -684,21 +838,22 @@ export default function Home() {
 
       {reports.length === 0 && !loading && (
         <>
-          <section className="mt-20">
+          <section className="mt-12">
             <h2 className="text-center text-2xl font-bold text-foreground">
-              AI is the new search engine. Are you visible?
+              AI search visibility starts with crawler access
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-muted">
-              ChatGPT, Perplexity, and Gemini pull answers from pages they can crawl, parse, and
-              trust, then cite the source. Everyone else gets skipped, and most sites fail at
-              least one of the three without knowing it.
+            <p className="mx-auto mt-4 max-w-2xl text-center text-muted">
+              ChatGPT, Claude, Perplexity and Google AI Overviews answer from pages their crawlers
+              can fetch, parse and trust, then cite the source. One stray Disallow line in
+              robots.txt removes a page from that pool. Suede Signal finds it, along with every
+              metadata, schema and structure gap that keeps a readable page from being quoted.
             </p>
             <div className="mt-8">
               <Marquee />
             </div>
           </section>
 
-          <section className="mt-20 space-y-16">
+          <section className="mt-14 space-y-12">
             <div className="flex flex-col items-center gap-8 sm:flex-row">
               <div className="flex-1">
                 <p className="text-xs font-semibold tracking-wide text-accent-strong uppercase">
@@ -781,9 +936,8 @@ export default function Home() {
                   >
                     Suede Agent Studio
                   </a>
-                  , an actual Claude call that drafts the reply, seeded from the thread you found.
-                  Scanning and posting still happen by hand; there&apos;s no node yet that can
-                  search or post to social platforms.
+                  , a live Claude call that drafts the reply, seeded from the thread you found.
+                  You review the draft and post it yourself.
                 </p>
                 <a
                   href="#audit-form"
@@ -798,31 +952,157 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mt-20">
-            <h2 className="text-center text-sm font-semibold tracking-wide text-muted uppercase">
-              Suede Signal pricing
+          <section id="what-it-checks" className="mt-16 scroll-mt-8">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              What the AI crawler checker tests
             </h2>
-            <div className="mx-auto mt-6 max-w-lg rounded-3xl border-2 border-accent/40 bg-surface p-6 shadow-sm">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-semibold text-foreground">Audit</h3>
-                <p className="text-3xl font-bold text-accent-strong">Free</p>
-              </div>
-              <ul className="mt-4 space-y-2 text-sm text-muted">
-                <li>Unlimited on-demand audits</li>
-                <li>Competitor comparison</li>
-                <li>Mention watch + reply drafts</li>
-                <li>Visibility history, saved to your browser</li>
-                <li>Nothing stored on our servers, no signup</li>
-              </ul>
+            <p className="mt-3 max-w-3xl text-muted">
+              Every audit fetches three things: the page you submit, the origin&apos;s robots.txt
+              and its llms.txt. It runs up to 22 deterministic checks across five weighted lanes,
+              rolls them into a 0 to 100 score and an A–F grade, and ranks the fixes that move the
+              score most. No LLM calls and no sampling: the same page scores the same every time.
+            </p>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-surface shadow-sm">
+              <table className="w-full min-w-[40rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-muted">
+                    <th className="px-4 py-3 font-medium">Lane</th>
+                    <th className="px-4 py-3 font-medium">Weight</th>
+                    <th className="px-4 py-3 font-medium">What it tests</th>
+                    <th className="px-4 py-3 font-medium">Why it matters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LANES_EXPLAINED.map((l) => (
+                    <tr key={l.lane} className="border-b border-border/60 align-top last:border-0">
+                      <td className="px-4 py-3 font-medium text-foreground">{l.lane}</td>
+                      <td className="px-4 py-3 tabular-nums text-foreground">{l.weight}%</td>
+                      <td className="px-4 py-3 text-muted">{l.tests}</td>
+                      <td className="px-4 py-3 text-muted">{l.why}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <p className="mt-4 text-center text-sm text-muted">
-              Watch (scheduled re-audits, drift alerts, cross-device sync): coming soon.
+            <p className="mt-3 text-sm text-muted">
+              The full pass rule for each check is in the{" "}
+              <a href="/docs/scoring" className="text-accent-strong underline underline-offset-4">
+                scoring methodology
+              </a>
+              .
             </p>
           </section>
 
-          <section className="mt-20">
-            <h2 className="text-center text-sm font-semibold tracking-wide text-muted uppercase">
-              Suede Signal FAQ
+          <section id="robots-txt-ai-crawlers" className="mt-16 scroll-mt-8">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              robots.txt rules for AI crawlers
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="min-w-0">
+                <p className="text-muted">
+                  Search crawlers and training crawlers are different bots with different
+                  user-agent names. The checker tests the five that decide whether your pages can
+                  appear in search and AI answers:
+                </p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {CRAWLERS.map((c) => (
+                    <li
+                      key={c.bot}
+                      className="flex flex-col gap-0.5 rounded-xl border border-border bg-surface px-4 py-2.5 shadow-sm sm:flex-row sm:gap-3"
+                    >
+                      <code className="shrink-0 font-mono font-semibold text-foreground sm:w-40">
+                        {c.bot}
+                      </code>
+                      <span className="text-muted">{c.powers}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-muted">
+                  GPTBot, ClaudeBot and Google-Extended control model training, not search. You
+                  can block them and keep every page eligible for ChatGPT search, Claude and
+                  Google. The full breakdown is in{" "}
+                  <a
+                    href="/articles/which-ai-crawlers-to-allow"
+                    className="text-accent-strong underline underline-offset-4"
+                  >
+                    Which AI crawlers should you allow?
+                  </a>
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-foreground">
+                  Example robots.txt that stays visible to AI search and declines training
+                </p>
+                <pre
+                  className="mt-3 rounded-2xl bg-foreground p-4 text-xs leading-relaxed whitespace-pre-wrap break-words text-background sm:p-5"
+                  style={{ overflowX: "auto" }}
+                >
+                  <code>{ROBOTS_EXAMPLE}</code>
+                </pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="how-to-fix" className="mt-16 scroll-mt-8">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              How to fix a failing AI crawler check
+            </h2>
+            <p className="mt-3 max-w-3xl text-muted">
+              Work the report top-down: the ranked fix list puts the repairs with the biggest score
+              gain first. These six cover all five lanes.
+            </p>
+            <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {FIX_STEPS.map((f, i) => (
+                <li key={f.title} className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+                  <span className="font-mono text-xs text-accent-strong">0{i + 1}</span>
+                  <h3 className="mt-1 font-semibold text-foreground">{f.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{f.body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm text-muted">
+              Copy-paste code for every check is in the{" "}
+              <a href="/docs/fixes" className="text-accent-strong underline underline-offset-4">
+                fix guide
+              </a>
+              .
+            </p>
+          </section>
+
+          <section id="full-stack-geo" className="mt-16 scroll-mt-8 rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              From crawler access to full-stack GEO
+            </h2>
+            <p className="mt-3 max-w-3xl text-muted">
+              A clean crawler check makes your site readable. Getting it cited takes content,
+              entity and citation work across every engine. That is the job of{" "}
+              <a href="https://suedeai.ai/" className="text-accent-strong underline underline-offset-4">
+                Suede
+              </a>
+              , founded by{" "}
+              <a href="https://suedeai.ai/founder" className="text-accent-strong underline underline-offset-4">
+                Jason Colapietro
+              </a>
+              , whose SEO and full-stack GEO practice ships the fixes this report lists.
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {MAIN_SITE_LINKS.map((l) => (
+                <li key={l.href} className="rounded-2xl border border-border bg-background p-4">
+                  <a
+                    href={l.href}
+                    className="font-semibold text-foreground underline-offset-4 transition hover:text-accent-strong hover:underline"
+                  >
+                    {l.label}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">{l.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="faq" className="mt-16 scroll-mt-8">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              AI crawler checker FAQ
             </h2>
             <div className="mt-6 space-y-2">
               {FAQS.map((f) => (
@@ -844,11 +1124,11 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mt-20 rounded-3xl bg-foreground p-10 text-center">
+          <section className="mt-16 rounded-3xl bg-foreground p-8 text-center sm:p-10">
             <h2 className="text-2xl font-bold text-background">
-              Find out if you&apos;re the answer
+              Check which AI crawlers can read your site
             </h2>
-            <p className="mt-2 text-background/70">Free, instant, nothing stored.</p>
+            <p className="mt-2 text-background/70">Free, instant, no signup.</p>
             <button
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: "smooth" });

@@ -17,15 +17,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "AI Crawler Readiness Check for Your Site | Suede Signal",
+  title: "AI Crawler Checker for robots.txt and llms.txt | Suede Signal",
   description:
-    "Free AI crawler readiness check. See what ChatGPT, Claude, and Perplexity can read on your site, what's missing, and exactly what to fix.",
+    "Free AI crawler checker: test robots.txt for OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot, plus llms.txt and schema, with ranked fixes.",
   alternates: { canonical: "/" },
   keywords: keywordsFor("/"),
   openGraph: {
-    title: "AI Crawler Readiness Check for Your Site | Suede Signal",
+    title: "AI Crawler Checker for robots.txt and llms.txt | Suede Signal",
     description:
-      "Free AI crawler readiness check. See what ChatGPT, Claude, and Perplexity can read on your site, what's missing, and exactly what to fix.",
+      "Free AI crawler checker: test robots.txt for OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot, plus llms.txt and schema, with ranked fixes.",
     url: SITE_URL,
     siteName: "Suede Signal",
     type: "website",
@@ -34,15 +34,15 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Suede Signal: AI crawler readiness check for your site",
+        alt: "Suede Signal: free AI crawler checker for robots.txt, llms.txt and schema",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Crawler Readiness Check for Your Site | Suede Signal",
+    title: "AI Crawler Checker for robots.txt and llms.txt | Suede Signal",
     description:
-      "Free AI crawler readiness check. See what ChatGPT, Claude, and Perplexity can read on your site, what's missing, and exactly what to fix.",
+      "Free AI crawler checker: test robots.txt for OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot and Bingbot, plus llms.txt and schema, with ranked fixes.",
     images: [OG_IMAGE],
   },
 };

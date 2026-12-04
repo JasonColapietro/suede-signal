@@ -9,7 +9,7 @@ export const SITE_NAME = "Suede Signal";
 // file convention, whose emitted URL is hashed and moves between builds.
 export const OG_IMAGE = `${SITE_URL}/og`;
 
-export const AGENT_STUDIO_URL = "https://agents.suedeai.ai";
+export const AGENT_STUDIO_URL = "https://suedeai.app/";
 
 // Nested metadata is replaced, not deep-merged, by a child route. Keep the
 // shared image when supplying a page's own social title, description and URL.

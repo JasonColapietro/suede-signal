@@ -212,7 +212,7 @@ export default async function ArticlePage({ params }: Props) {
                 jasoncolapietro.com
               </a>
               , or the{" "}
-              <a href="https://seo.suedeai.ai/evidence" className="text-accent-strong underline-offset-4 hover:underline">
+              <a href="https://suedeai.ai/seo/evidence" className="text-accent-strong underline-offset-4 hover:underline">
                 evidence page
               </a>{" "}
               that backs every claim.
