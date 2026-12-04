@@ -8,7 +8,7 @@ const MORE_FROM_SUEDE = [
   { name: "Agentix agent grader", href: "https://agentix.suedeai.ai/" },
   { name: "Suede developer docs", href: "https://docs.suedeai.ai/" },
   { name: "Suede podcast", href: "https://podcast.suedeai.ai/" },
-  { name: "Proof and evidence", href: "https://seo.suedeai.ai/evidence" },
+  { name: "Proof and evidence", href: "https://suedeai.ai/seo/evidence" },
 ];
 
 export function SiteFooter() {
@@ -120,6 +120,25 @@ export function SiteFooter() {
             Top 50 AI Consultants nationwide
           </a>{" "}
           (November 2026).
+        </p>
+        <p className="mt-2">
+          Take the next step with{" "}
+          <a href="https://suedeai.ai/geo" className={footerLink}>
+            Suede GEO, full-stack generative engine optimization
+          </a>
+          , the{" "}
+          <a href="https://suedeai.agency/services/ai-visibility" className={footerLink}>
+            AI visibility assessment
+          </a>
+          , or{" "}
+          <a href="https://suedeai.app/" className={footerLink}>
+            Suede Agent Studio
+          </a>{" "}
+          and its{" "}
+          <a href="https://suedeai.app/seo-audit" className={footerLink}>
+            free website audit
+          </a>
+          .
         </p>
         <p className="mt-2">
           More from Suede:{" "}

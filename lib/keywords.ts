@@ -12,15 +12,17 @@ export const BRAND_KEYWORDS = ["Suede Signal", "Suede"] as const;
 
 const PAGE_KEYWORDS: Record<string, readonly string[]> = {
   "/": [
-    "AI visibility audit",
-    "AI readiness audit",
-    "free AI visibility audit",
-    "generative engine optimization",
-    "answer engine optimization",
-    "AI SEO",
-    "AI crawler access",
+    "AI crawler checker",
+    "AI crawler readiness check",
+    "robots.txt AI crawlers",
     "llms.txt checker",
-    "ChatGPT visibility",
+    "AI search visibility",
+    "GEO audit",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "AI visibility audit",
+    "generative engine optimization",
   ],
   "/docs": [
     "Suede Signal documentation",
