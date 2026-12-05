@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RELATED_SUEDE_TOOLS } from "@/lib/relatedTools";
+import { STUDIO_PRODUCTS } from "@/lib/studioProducts";
 
 const footerLink = "underline-offset-4 transition hover:text-foreground hover:underline";
 
@@ -140,6 +141,17 @@ export function SiteFooter() {
           </a>
           .
         </p>
+        <nav aria-label="Suede Agent Studio products" className="mt-2">
+          Suede Agent Studio products:{" "}
+          {STUDIO_PRODUCTS.map((product, i) => (
+            <span key={product.href}>
+              {i > 0 ? " · " : null}
+              <a href={product.href} className={footerLink}>
+                {product.name}
+              </a>
+            </span>
+          ))}
+        </nav>
         <p className="mt-2">
           More from Suede:{" "}
           {MORE_FROM_SUEDE.map((site, i) => (
