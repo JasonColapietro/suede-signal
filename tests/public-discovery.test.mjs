@@ -21,6 +21,14 @@ test("the shared docs layout wraps each article in one main landmark", () => {
   }
 });
 
+test("each FAQ disclosure is a level-two question under the page title", () => {
+  const faq = read("app/docs/faq/page.tsx");
+  const summary = faq.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)?.[1];
+  assert.ok(summary, "the questions must remain native disclosure labels");
+  assert.match(summary, /^\s*<h2\b[^>]*>[\s\S]*\{f\.q\}\s*<\/h2>\s*$/);
+  assert.match(faq, /<h1\b[\s\S]*<\/h1>[\s\S]*\{FAQS\.map\(/);
+});
+
 test("article headings and titles identify their topic outside the docs navigation", () => {
   const titles = new Set();
   for (const path of docs) {
