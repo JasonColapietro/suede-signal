@@ -714,7 +714,7 @@ export default function Home() {
       </header>
 
       <section className="relative mx-auto max-w-3xl pt-12 pb-8 text-center sm:pt-16">
-        <OrbitIcons />
+        <OrbitIcons crawlers={CRAWLERS} />
         <span className="relative inline-block rounded-full border border-border bg-surface px-4 py-1.5 text-sm text-muted shadow-sm">
           <span className="font-semibold text-accent-strong">Free</span> AI crawler readiness check
         </span>
