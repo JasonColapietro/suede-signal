@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import dns from 'node:dns/promises';
+import { readFileSync } from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 
 dns.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
@@ -21,6 +22,18 @@ async function audit({ robots = '', status = 200, unavailable = false, llms = tr
   const report = await runAudit(`https://example.com${path}`);
   return { report, lane: report.lanes.find((lane) => lane.id === 'crawler-access') };
 }
+
+test('hero badges and the crawler table name the search crawlers in the report', async () => {
+  const { lane } = await audit();
+  const checked = lane.checks.filter(c => c.id.startsWith('bot-')).map(c => c.id.slice(4));
+  const source = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  const table = source.match(/const CRAWLERS = \[([\s\S]+?)\];/)[1];
+  assert.deepEqual([...table.matchAll(/bot: "([^"]+)"/g)].map(m => m[1]), checked);
+  assert.match(source, /<OrbitIcons crawlers=\{CRAWLERS\}/);
+  const hero = readFileSync(new URL('../app/components/OrbitIcons.tsx', import.meta.url), 'utf8');
+  assert.match(hero, /crawlers\.map\(/);
+  assert.doesNotMatch(hero, /GPTBot|ClaudeBot|Google-Extended/);
+});
 
 const allowed = (lane, bot) => lane.checks.find((check) => check.id === `bot-${bot}`).passed;
 
