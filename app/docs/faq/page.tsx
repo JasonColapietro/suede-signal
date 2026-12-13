@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { keywordsFor } from "@/lib/keywords";
 import Link from "next/link";
 
-const title = "FAQ | Suede Signal Docs";
+const title = "AI Visibility Audit FAQ | Suede Signal";
 const description =
-  "Answers about the Suede Signal AI-visibility audit: what it checks, how scoring works, privacy, competitor comparison, and Mention Watch.";
+  "Get answers about AI crawler checks, grades, browser history and competitor comparisons. Learn what a high score tells you about potential citations.";
 
 export const metadata: Metadata = {
   title,
@@ -22,11 +22,11 @@ const FAQS = [
   },
   {
     q: "Why does AI visibility matter?",
-    a: "A growing share of product discovery now starts in ChatGPT, Claude, Perplexity, and Google AI Overviews instead of a search results page. If the engines can't read your site, or can't find a citable passage on it, you don't exist in the answer.",
+    a: "People use AI search to research products and services. If a search crawler can access your page, it can read the facts and explanations you publish. Whether an answer cites that page depends on the query and other sources.",
   },
   {
-    q: "Is my data stored?",
-    a: "No. Each audit runs read-only against your public pages at request time and nothing is saved server-side. Your scan history lives only in your own browser's localStorage.",
+    q: "Where does Suede Signal save my scores?",
+    a: "Your browser stores up to 200 scan summaries in localStorage, including each site host, score, grade and scan time. Clear site data for Suede Signal in this browser to remove that history.",
   },
   {
     q: "How is this different from an SEO audit?",
@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "Can I compare against competitors?",
-    a: "Yes. Add up to two competitor URLs on the home page and you get a lane-by-lane comparison table showing exactly where you lead and where you're losing the answer.",
+    a: "Yes. Add up to two competitor URLs on the home page. The comparison table shows how each page scored for crawler access, metadata, structured data, citability and trust.",
   },
   {
     q: "Does the audit crawl my whole site?",
@@ -54,11 +54,11 @@ const FAQS = [
   },
   {
     q: "What is Mention Watch?",
-    a: "A scan of Reddit and Hacker News for live threads about your brand or topic, ranked by impact, with a disclosure-first reply draft you edit and post yourself. Nothing is posted on your behalf.",
+    a: "Mention Watch searches Reddit and Hacker News for a brand or topic. It ranks up to 12 matches by votes and comments. You can edit a reply template that discloses your affiliation and post the reply yourself.",
   },
   {
-    q: "Can I automate Mention Watch instead of doing it by hand?",
-    a: "Yes. Suede Agent Studio, our visual agent builder, runs the same scan-draft-approve loop on a schedule across Reddit, X, LinkedIn, and Discord, drafting in your brand voice and queueing each reply for your approval before anything posts.",
+    q: "Can I use a Mention Watch result in Suede Agent Studio?",
+    a: "Yes. Choose Build this agent after a scan to set up a reply-drafting agent in Suede Agent Studio. It uses a matching thread as context. You run the scan in Signal and decide whether to post each reply.",
   },
   {
     q: "How often should I re-audit?",
@@ -87,11 +87,9 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">
-        Frequently asked questions
-      </h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">AI visibility audit FAQ</h1>
       <p className="mt-3 text-muted">
-        Short answers first; the rest of the docs go deeper.
+        Learn how to read your score, compare pages and manage scan history.
       </p>
       <div className="mt-6 space-y-2">
         {FAQS.map((f) => (

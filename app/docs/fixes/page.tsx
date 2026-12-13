@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { keywordsFor } from "@/lib/keywords";
 import { renderMarkdown } from "@/lib/markdown";
 
-const title = "Fix guide | Suede Signal Docs";
+const title = "AI Visibility Fixes for robots.txt and Schema | Suede Signal";
 const description =
-  "Copy-pasteable fixes for each Suede Signal check: robots.txt rules for AI crawlers, llms.txt templates, JSON-LD schema, metadata, and citable structure.";
+  "Fix AI crawler access in robots.txt, review llms.txt, add accurate JSON-LD and improve page structure with examples for each part of the audit.";
 
 export const metadata: Metadata = {
   title,
@@ -61,8 +61,8 @@ Keep it short and curated. It's a reading guide for machines, not a sitemap dump
 
 - **Exactly one H1.** State the page's answer in plain language. Multiple H1s blur what the page is about; zero leaves engines guessing.
 - **At least two H2 sections.** Engines cite passages, and passages need boundaries. Each H2 should mark a self-contained chunk.
-- **300+ words of real text.** Thin pages don't get cited. This is visible text, not markup, not alt attributes.
-- **Use lists.** Bulleted steps and comparison tables are the formats AI answers extract most often.
+- **Review the word count.** Signal flags pages with fewer than 300 visible words. This threshold belongs to the audit. Add examples or evidence where they help readers and skip filler.
+- **Use lists where they help.** Number a sequence of steps or put comparable facts in a table.
 - **Ask the question, then answer it.** At least one heading phrased the way users ask ("How much does X cost?") followed by a direct 1–2 sentence answer before any elaboration.
 
 One structural warning: the auditor (like most crawlers) reads the HTML your server returns. If your content only renders client-side, it doesn't exist for this lane. Server-render anything you want quoted.
@@ -104,7 +104,7 @@ Minimum viable JSON-LD, an entity block so engines can verify who you are:
 </script>
 \`\`\`
 
-Then add FAQ schema for your top 3–5 real questions, the highest-yield format for AI answers:
+Use \`FAQPage\` only for questions and answers visible on the page. Replace the example below with the exact text readers see.
 
 \`\`\`html
 <script type="application/ld+json">
@@ -120,7 +120,7 @@ Then add FAQ schema for your top 3–5 real questions, the highest-yield format 
 </script>
 \`\`\`
 
-Only mark up content that's visibly on the page. Schema describing things the page doesn't say is the fastest way to get structured data ignored.
+Check each question and answer against the page after every edit. Valid markup alone cannot guarantee a rich result or a citation.
 
 ## How do I fix trust signals? (lane weight 10)
 
@@ -136,9 +136,9 @@ The audit already ranks your top five by lane weight, but the general order is: 
 export default function FixesPage() {
   return (
     <article>
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">Fix guide</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">AI visibility fixes for your site</h1>
       <p className="mt-3 text-muted">
-        Copy-pasteable fixes for each check in the audit, heaviest lanes first.
+        Start with crawler access, then check page structure, metadata, schema and trust signals.
       </p>
       <div
         className="prose-suede mt-6"

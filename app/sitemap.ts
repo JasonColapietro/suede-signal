@@ -4,13 +4,14 @@ import { SITE_URL } from "@/lib/site";
 
 // Static routes whose main content changed after the default lastmod below.
 const UPDATED: Record<string, string> = {
-  "": "2026-11-15",
-  "/docs": "2026-10-11",
-  "/docs/scoring": "2026-10-11",
-  "/docs/api": "2026-10-11",
-  "/docs/faq": "2026-10-11",
+  "": "2026-12-13",
+  "/docs": "2026-12-13",
+  "/docs/scoring": "2026-12-13",
+  "/docs/fixes": "2026-12-13",
+  "/docs/api": "2026-12-13",
+  "/docs/faq": "2026-12-13",
   "/articles": "2026-11-15",
-  "/docs/mention-watch": "2026-10-11",
+  "/docs/mention-watch": "2026-12-13",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

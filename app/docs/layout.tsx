@@ -17,7 +17,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <SiteHeader />
       <div className="mt-10 flex flex-col gap-10 md:flex-row">
         <aside className="md:w-48 md:shrink-0">
-          <nav className="sticky top-6 flex flex-row flex-wrap gap-2 md:flex-col">
+          <nav aria-label="Documentation" className="sticky top-6 flex flex-row flex-wrap gap-2 md:flex-col">
             {NAV.map((item) => (
               <Link
                 key={item.href}
@@ -29,7 +29,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
             ))}
           </nav>
         </aside>
-        <div className="min-w-0 flex-1">{children}</div>
+        <main className="min-w-0 flex-1">{children}</main>
       </div>
       <SiteFooter />
     </div>

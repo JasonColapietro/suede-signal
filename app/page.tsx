@@ -396,8 +396,8 @@ function MentionWatch({ brand }: { brand: string }) {
     <section id="mention-watch" className="mt-16 scroll-mt-8">
       <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Mention watch</h2>
       <p className="mt-2 text-sm text-muted">
-        The threads AI engines learn from. Find where your brand is (or isn&apos;t) in the
-        conversation, and draft a disclosed reply.
+        Search Reddit and Hacker News for your brand or topic, then draft a reply
+        that explains your connection to the brand.
       </p>
       <form onSubmit={scan} className="mt-4 flex gap-3">
         <input
@@ -431,8 +431,8 @@ function MentionWatch({ brand }: { brand: string }) {
           )}
           {mentions.length === 0 ? (
             <p className="rounded-2xl border border-border bg-surface px-5 py-4 text-sm text-muted shadow-sm">
-              No high-impact threads found for “{query}”. That itself is a visibility gap: the
-              conversations AI learns from don&apos;t mention you yet.
+              No matching threads for “{query}” in the available results. Try a
+              different spelling, product name or topic.
             </p>
           ) : (
             <>
@@ -478,12 +478,12 @@ const FAQS = [
     a: "Yes. Add up to two competitor URLs and you get a lane-by-lane table showing where you lead and where a competitor's site is easier for AI engines to read.",
   },
   {
-    q: "Is my data stored?",
-    a: "No. Each audit runs read-only against your public pages at request time. Your score history stays in your own browser.",
+    q: "Where does Suede Signal save my scores?",
+    a: "Your browser stores up to 200 scan summaries. Each includes the site host, score, grade and scan time. Clear site data for Suede Signal in this browser to remove that history.",
   },
   {
-    q: "Can Mention Watch run as an agent?",
-    a: "Yes. After a scan, \"Build this agent\" creates a reply-drafting agent in Suede Agent Studio that writes each draft with a live Claude call, seeded from the thread you found. You review every draft and post it yourself.",
+    q: "What does the Mention Watch agent do?",
+    a: "Choose Build this agent to set up a reply-drafting agent in Suede Agent Studio. It uses a matching thread as context. You run the agent, review its draft and post the reply yourself.",
   },
 ];
 
@@ -600,12 +600,12 @@ const MAIN_SITE_LINKS = [
   {
     href: "https://suedeai.ai/geo",
     label: "Suede GEO: generative engine optimization",
-    body: "Full-stack GEO that takes a site from crawlable to cited across ChatGPT, Claude, Perplexity and Google AI Overviews.",
+    body: "Full-stack GEO for crawler access, page content and citation tracking across AI search engines.",
   },
   {
     href: "https://suedeai.agency/",
     label: "Suede SEO: AI SEO and GEO agency",
-    body: "The West Palm Beach practice that implements every fix this checker lists.",
+    body: "The Jupiter, Florida agency helps businesses fix technical SEO and AI visibility issues.",
   },
   {
     href: "https://suedeai.agency/services/technical-seo",
@@ -614,8 +614,8 @@ const MAIN_SITE_LINKS = [
   },
   {
     href: "https://suedeai.app/seo-audit",
-    label: "Free website audit in Suede Agent Studio",
-    body: "Audit your own site or a prospect's, then save the report and send it.",
+    label: "SEO audit for Suede Agent Studio members",
+    body: "See prioritized findings and evidence from a prospect’s site. The SEO audit is free to all members.",
   },
   {
     href: "https://suedeai.app/",
@@ -719,7 +719,7 @@ export default function Home() {
           <span className="font-semibold text-accent-strong">Free</span> AI crawler readiness check
         </span>
         <h1 className="relative mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          AI crawler checker
+          AI crawler checker{" "}
           <br />
           <span className="text-accent">for AI search visibility</span>
         </h1>
@@ -903,11 +903,11 @@ export default function Home() {
                   Mention watch
                 </p>
                 <h3 className="mt-2 text-2xl font-bold text-foreground">
-                  Listen before AI does
+                  Find conversations about your brand
                 </h3>
                 <p className="mt-2 text-muted">
-                  See where your brand shows up in the conversations AI engines learn from,
-                  community threads ranked by impact, and draft a disclosed reply.
+                  Review up to 12 matches from Reddit and Hacker News, ranked by votes
+                  and comments. Draft a reply that explains your affiliation.
                 </p>
               </div>
               <div className="flex-1 rounded-3xl border border-border bg-surface p-5 shadow-sm">

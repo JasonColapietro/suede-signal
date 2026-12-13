@@ -72,7 +72,7 @@ export function SiteFooter() {
         </a>
       </nav>
       <p className="mt-4 text-center">
-        Suede Signal runs read-only checks against your public pages. Nothing is stored.
+        Suede Signal checks public pages without changing them. Score history stays in your browser.
       </p>
       <section
         aria-labelledby="built-by-suede-ai"
@@ -137,7 +137,7 @@ export function SiteFooter() {
           </a>{" "}
           and its{" "}
           <a href="https://suedeai.app/seo-audit" className={footerLink}>
-            free website audit
+            SEO audit for members
           </a>
           .
         </p>
