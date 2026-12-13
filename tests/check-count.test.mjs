@@ -85,6 +85,18 @@ test("the engine runs five lanes with checks in each", () => {
   for (const [title, lane] of LANES) assert.ok(lane.checks > 0, `${title} has no checks`);
 });
 
+test("audit repairs match the guide without promising citations or prescribing irrelevant FAQ schema", async () => {
+  const report = await runAudit("https://example.com/");
+  const checks = report.lanes.flatMap((lane) => lane.checks);
+  assert.match(checks.find((check) => check.id === "faq").fix, /FAQPage.+visible/);
+  for (const { fix } of checks) {
+    assert.doesNotMatch(
+      fix ?? "",
+      /highest-yield|don't get cited|extract most often|citations consolidate|AI engines prefer/i,
+    );
+  }
+});
+
 test("a missing robots.txt lowers the total from 22 to 18", () => {
   assert.equal(TOTAL, 22);
   assert.equal(NO_ROBOTS_TOTAL, 18);

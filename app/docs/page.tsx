@@ -4,9 +4,9 @@ import { keywordsFor } from "@/lib/keywords";
 import Link from "next/link";
 import { renderMarkdown } from "@/lib/markdown";
 
-const title = "Documentation | Suede Signal";
+const title = "AI Visibility Audit Documentation | Suede Signal";
 const description =
-  "How Suede Signal works: a free, instant AI-visibility audit with up to 22 deterministic checks across five weighted lanes. No signup, nothing stored.";
+  "See how Suede Signal checks AI crawler access, scores one public page, compares competitors and ranks fixes. Learn what the audit can tell you.";
 
 export const metadata: Metadata = {
   title,
@@ -17,18 +17,18 @@ export const metadata: Metadata = {
 };
 
 const BODY = `
-Suede Signal answers one question: **when someone asks ChatGPT, Claude, Perplexity, or Gemini a question your site should be the answer to, can the engine actually find, read, and quote you?**
+Suede Signal checks how easy it is for search crawlers to access and interpret one public page. It grades the HTML, crawler rules and page structure. It cannot tell you whether ChatGPT, Claude, Perplexity or Gemini has cited the page.
 
 Paste a URL on the [home page](/) and you get a 0–100 score, an A–F grade, five lane scores, each individual check with a pass/fail and a suggested fix, and a ranked "fix these first" list. The whole audit runs in a few seconds.
 
-## What the audit is (and isn't)
+## What does the audit check?
 
 - **Deterministic.** Each check is a concrete inspection of your live page, your \`robots.txt\`, and your \`llms.txt\`. No LLM is involved in scoring, so the same page state produces the same score.
 - **Read-only.** The auditor fetches public pages the way a crawler would. It does not log in, submit forms, or mutate anything.
-- **Stateless.** Nothing is stored server-side. Your scan history lives in your own browser (localStorage) so you can track score changes across visits from the same device.
+- **Local history.** Your browser keeps up to 200 scan summaries in localStorage. Each includes the host, score, grade and time. Clear site data for Suede Signal to remove them.
 - **Free, no signup.** Run it as often as you like, on any public site, including competitors.
 
-It is **not** a rank tracker, a guarantee of citation, or a crawl of your whole site. It audits the specific URL you give it. Engines change their behavior; the audit checks the durable fundamentals that make citation *possible*.
+For site-wide coverage, run separate audits on the homepage and important landing pages.
 
 ## How a scan works
 
@@ -42,20 +42,20 @@ The full check list, weights, and grade bands are documented in [Scoring & lanes
 
 ## What else is on the site?
 
-- **Competitor comparison**: add up to two competitor URLs to the scan and you get a lane-by-lane head-to-head table showing exactly where you lead and where you're losing the answer.
-- **[Mention Watch](/docs/mention-watch)**: scan Reddit and Hacker News for live threads about your brand or topic, ranked by impact, with a disclosed reply draft one click away.
+- **Competitor comparison.** Add up to two competitor URLs and compare scores side by side for each category.
+- **[Mention Watch](/docs/mention-watch).** Find discussions of your brand or topic on Reddit and Hacker News. Edit a reply template that discloses your affiliation.
 - **[API](/docs/api)**: both features are plain HTTP endpoints you can call yourself.
 - **[Articles](/articles)**: practitioner guides on llms.txt, AI crawler policy, structured data, citable writing, and where AI engines learn about brands.
 
 ## Who builds this?
 
-Suede Signal is a free tool by [Suede](https://suedeai.ai), the studio behind [Suede Agent Studio](https://suedeai.app/), a visual builder that turns workflows like the Mention Watch loop into scheduled agents with human approval gates.
+[Suede](https://suedeai.ai) builds Suede Signal and [Suede Agent Studio](https://suedeai.app/). The two tools work together when you use a Mention Watch result to set up an agent that drafts a reply.
 `;
 
 export default function DocsOverview() {
   return (
     <article>
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">Documentation</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">AI visibility audit documentation</h1>
       <p className="mt-3 text-muted">
         Everything Suede Signal checks, how the score is computed, and how to use the API.
       </p>
@@ -67,7 +67,7 @@ export default function DocsOverview() {
         {[
           { href: "/docs/scoring", title: "Scoring & lanes", desc: "Every check, weight, and grade band." },
           { href: "/docs/fixes", title: "Fix guide", desc: "Copy-pasteable fixes for each failing check." },
-          { href: "/docs/mention-watch", title: "Mention Watch", desc: "Find and join the threads AI learns from." },
+          { href: "/docs/mention-watch", title: "Mention Watch", desc: "Search Reddit and Hacker News for your brand." },
           { href: "/docs/api", title: "API reference", desc: "POST /api/audit and GET /api/mentions." },
         ].map((c) => (
           <Link

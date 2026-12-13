@@ -4,9 +4,9 @@ import { keywordsFor } from "@/lib/keywords";
 import { renderMarkdown } from "@/lib/markdown";
 import { SITE_URL } from "@/lib/site";
 
-const title = "API reference | Suede Signal Docs";
+const title = "AI Visibility Audit API Reference | Suede Signal";
 const description =
-  "HTTP reference for Suede Signal: POST /api/audit for the AI-visibility report and GET /api/mentions for community mention scans.";
+  "Use POST /api/audit to check a URL and GET /api/mentions to search Reddit and Hacker News. See example requests, response fields and error codes.";
 
 export const metadata: Metadata = {
   title,
@@ -106,7 +106,7 @@ curl -s "${SITE_URL}/api/mentions?q=your%20brand"
 - **Redirects**: the auditor follows up to 5 redirects, re-validating each hop.
 - **Response cap**: page bodies are read up to 4 MB.
 - **SSRF protection**: the auditor resolves each hostname (including each redirect hop) and refuses private, loopback, link-local, and reserved addresses. You cannot point it at internal infrastructure.
-- **Statelessness**: nothing about your request is stored. There is no history endpoint; the UI's scan history lives in the browser's localStorage.
+- **History.** The API has no history endpoint. When you use the site, your browser keeps up to 200 scan summaries in localStorage.
 - **User agent**: audit fetches identify as \`SuedeSignalAudit/1.0\`.
 
 ## What the audit can't see
@@ -117,9 +117,9 @@ The auditor reads server-returned HTML. Client-side-rendered content, geo-gated 
 export default function ApiPage() {
   return (
     <article>
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">API reference</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">AI visibility audit API reference</h1>
       <p className="mt-3 text-muted">
-        The two endpoints behind the site: free, unauthenticated, stateless.
+        Check a public URL or search community discussions. Both endpoints are free and accept requests without an API key.
       </p>
       <div
         className="prose-suede mt-6"

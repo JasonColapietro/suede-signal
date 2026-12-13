@@ -1,6 +1,6 @@
 # Suede Signal
 
-> Suede Signal is a free, instant AI-visibility audit by Suede. Paste a URL and get a 0–100 score and A–F grade for how readable, verifiable, and citable the page is to AI answer engines (ChatGPT, Claude, Perplexity, Gemini). Up to 22 deterministic checks, no signup, nothing stored.
+> Suede Signal is a free AI visibility audit by Suede. Submit one public URL for up to 22 deterministic checks, a 0–100 score, an A–F grade and a list of fixes. The score measures page readiness. It cannot predict indexing or citations. No signup is required. The browser keeps up to 200 scan summaries.
 
 Suede was formerly known as Suede AI and Suede Labs.
 
@@ -10,7 +10,7 @@ Suede was formerly known as Suede AI and Suede Labs.
 - [Documentation](https://signal.suedeai.ai/docs): what the audit is, how it works, and what it can't promise
 - [Scoring & lanes](https://signal.suedeai.ai/docs/scoring): every check, lane weights, and grade bands
 - [Fix guide](https://signal.suedeai.ai/docs/fixes): copy-pasteable fixes for every failing check
-- [Mention Watch](https://signal.suedeai.ai/docs/mention-watch): finding and joining the community threads AI learns from
+- [Mention Watch](https://signal.suedeai.ai/docs/mention-watch): review up to 12 Reddit and Hacker News matches, draft a reply and post it yourself
 - [API reference](https://signal.suedeai.ai/docs/api): POST /api/audit and GET /api/mentions
 - [FAQ](https://signal.suedeai.ai/docs/faq): common questions, including what a high score does and doesn't guarantee
 
@@ -36,10 +36,10 @@ First-person notes by Jason Colapietro, founder of Suede, on applying the audit 
 ## Company
 
 - [Suede](https://suedeai.ai): the studio behind Suede Signal
-- [Suede Agent Studio](https://suedeai.app/): build the Mention Watch loop as a scheduled agent with approval gates
+- [Suede Agent Studio](https://suedeai.app/): build a reply-drafting agent from a Mention Watch result
 - [Suede GEO](https://suedeai.ai/geo): full-stack generative engine optimization, from crawler access to citations
-- [Free website audit](https://suedeai.app/seo-audit): audit your own site or a prospect's in Suede Agent Studio
-- [Suede SEO, GEO and web development](https://suedeai.agency/): the West Palm Beach practice behind the audit; start with the [assessment](https://suedeai.agency/assessment)
+- [Member SEO audit](https://suedeai.app/seo-audit): the SEO audit is free to all members of Suede Agent Studio. See prioritized findings and evidence from a prospect’s site.
+- [Suede SEO, GEO and web development](https://suedeai.agency/): the Jupiter, Florida practice behind the audit offers an [assessment](https://suedeai.agency/assessment).
 - Recognition: Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026).
 - [Jason Colapietro, founder](https://suedeai.ai/founder): canonical founder page; personal site at [jasoncolapietro.com](https://jasoncolapietro.com/)
 - [Evidence](https://suedeai.ai/seo/evidence): receipts for every published claim
@@ -47,9 +47,9 @@ First-person notes by Jason Colapietro, founder of Suede, on applying the audit 
 
 ## Related Suede tools
 
-- [Suede Audit](https://optimize.suedeai.ai/): Free AI visibility audit: check crawler access, entity schema, metadata, content structure and answer-engine signals. Get a score and prioritized repairs.
-- [Suede SEO](https://seo.suedeai.ai/): GEO and SEO agency in West Palm Beach, FL, run by Jason Colapietro.
-- [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): Score your ACP/x402 readiness in 60 seconds. Free, no account required.
+- [Suede Audit](https://suedeai.agency/audit): Free GEO audit for crawler access, llms.txt, entity schema, metadata and content structure. Get a ranked list of repairs.
+- [Suede SEO](https://suedeai.agency/): GEO and AI SEO agency in Jupiter, Florida, founded by Jason Colapietro.
+- [Suede ACP/x402 Performance Engine](https://perform.suedeai.ai): Get a free ACP and x402 readiness score for your business, agent or API.
 - [Claude Code Field Notes](https://claude.suedeai.ai): Six lessons from operating 20+ live software surfaces with Claude Code and AI coding agents.
 
 ## Source and citation guide

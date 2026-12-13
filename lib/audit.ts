@@ -223,7 +223,7 @@ function auditCrawlerAccess(robotsTxt: string | null, llmsTxtFound: boolean, rob
     passed: llmsTxtFound,
     detail: llmsTxtFound
       ? "llms.txt found. AI engines get a curated map of your site."
-      : "No llms.txt. AI engines have no curated guide to your content.",
+      : "Signal could not find an llms.txt guide on the final origin.",
     fix: llmsTxtFound
       ? undefined
       : "Add /llms.txt: a short markdown file listing your key pages with one-line descriptions.",
@@ -308,14 +308,14 @@ function auditMetadata(html: string, finalUrl: string): Lane {
       fix:
         !!desc && desc.length >= 50 && desc.length <= 160
           ? undefined
-          : "Add a 50–160 character meta description that answers the query directly. AI engines lift these.",
+          : "Summarize the page in a 50–160 character meta description that addresses the search query.",
     },
     {
       id: "canonical",
       label: "Canonical URL",
       passed: canonical,
       detail: canonical ? "Canonical link present." : "No canonical link.",
-      fix: canonical ? undefined : "Add <link rel=\"canonical\"> so citations consolidate to one URL.",
+      fix: canonical ? undefined : "Add <link rel=\"canonical\"> to identify the preferred URL for this page.",
     },
     {
       id: "og",
@@ -325,14 +325,14 @@ function auditMetadata(html: string, finalUrl: string): Lane {
         ogTitle && ogImage
           ? "og:title and og:image present."
           : `Missing ${[!ogTitle && "og:title", !ogImage && "og:image"].filter(Boolean).join(", ")}.`,
-      fix: ogTitle && ogImage ? undefined : "Add og:title and og:image so shared citations render rich previews.",
+      fix: ogTitle && ogImage ? undefined : "Add og:title and og:image for link previews on social platforms.",
     },
     {
       id: "https",
       label: "Served over HTTPS",
       passed: https,
       detail: https ? "HTTPS in use." : "Page resolves over HTTP.",
-      fix: https ? undefined : "Serve the site over HTTPS. AI engines deprioritize insecure sources.",
+      fix: https ? undefined : "Serve the page over HTTPS and redirect its HTTP URL to the secure version.",
     },
   ];
 
@@ -375,7 +375,7 @@ function auditSchema(html: string): Lane {
       fix:
         types.length > 0
           ? undefined
-          : "Add JSON-LD (Organization + WebSite at minimum). Structured data is how AI engines verify who you are.",
+          : "Add valid JSON-LD that describes the content and entities on this page.",
     },
     {
       id: "entity",
@@ -389,7 +389,7 @@ function auditSchema(html: string): Lane {
       label: "FAQ schema",
       passed: hasFaq,
       detail: hasFaq ? "FAQPage schema present." : "No FAQ schema.",
-      fix: hasFaq ? undefined : "Add FAQPage schema for your top 3–5 questions, the highest-yield format for AI answers.",
+      fix: hasFaq ? undefined : "Use FAQPage only when the questions and answers are visible on this page. Match their exact wording.",
     },
   ];
 
@@ -419,21 +419,21 @@ function auditCitability(html: string): Lane {
       label: "Section structure (2+ H2s)",
       passed: h2Count >= 2,
       detail: `${h2Count} H2 headings.`,
-      fix: h2Count >= 2 ? undefined : "Break content into H2 sections. AI engines cite passages, and passages need boundaries.",
+      fix: h2Count >= 2 ? undefined : "Give each distinct section a descriptive H2 so readers can find the relevant passage.",
     },
     {
       id: "depth",
       label: "Content depth (300+ words)",
       passed: wordCount >= 300,
       detail: `~${wordCount} words of visible text.`,
-      fix: wordCount >= 300 ? undefined : "Thin pages don't get cited. Add substantive, specific content.",
+      fix: wordCount >= 300 ? undefined : "Check for missing details. Add useful examples, steps or evidence where they help answer the question.",
     },
     {
       id: "scannable",
       label: "Lists or tables present",
       passed: hasLists,
       detail: hasLists ? "Scannable structures found." : "No lists or tables.",
-      fix: hasLists ? undefined : "Convert key points to bullet lists, the format AI answers extract most often.",
+      fix: hasLists ? undefined : "Use a list for steps or a table for side-by-side comparisons where appropriate.",
     },
     {
       id: "questions",
@@ -475,7 +475,7 @@ function auditTrust(html: string): Lane {
       label: "Dates / freshness signals",
       passed: hasDates,
       detail: hasDates ? "Date markup present." : "No date or freshness markup.",
-      fix: hasDates ? undefined : "Add datePublished/dateModified markup. AI engines prefer provably fresh sources.",
+      fix: hasDates ? undefined : "Mark up accurate publication or revision dates with datePublished or dateModified where applicable.",
     },
   ];
 

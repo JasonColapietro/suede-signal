@@ -47,13 +47,30 @@ function visibleWords(md) {
 }
 
 function satelliteDeepLinks(md) {
-  const links = [...md.matchAll(/\]\((https:\/\/([a-z0-9.-]+)\/(?:notes|articles)\/[a-z0-9-]+)\)/g)];
+  const links = [...md.matchAll(/\]\((https:\/\/([a-z0-9.-]+)\/(?:notes|articles|field-notes)\/[a-z0-9-]+)\)/g)];
   return links.filter(([, , host]) => host !== "signal.suedeai.ai").map(([, url, host]) => ({ url, host }));
 }
+
+test("founder notes cite current evidence sections and agency articles directly", () => {
+  const copy = founderNotes.map((a) => a.body).join("\n");
+  assert.doesNotMatch(copy, /https:\/\/(?:seo|optimize)\.suedeai\.ai\//);
+  for (const id of ["training-credentials", "google-cloud", "claude-for-startups"]) {
+    assert.ok(copy.includes("https://suedeai.ai/seo/evidence#" + id));
+  }
+  for (const slug of ["what-an-ai-readiness-score-measures", "five-website-fixes-west-palm-beach-jupiter"]) {
+    assert.ok(copy.includes("https://suedeai.agency/field-notes/" + slug));
+  }
+});
 
 test("there are five founder field notes", () => {
   assert.equal(founderNotes.length, 5);
   assert.match(aiInstructions, /five Palm Beach County field notes/);
+});
+
+test("the training note describes the agent's reply-drafting scope", () => {
+  const note = founderNotes.find((a) => a.slug === "jason-colapietro-training-suede-signal");
+  assert.doesNotMatch(note.body, /scheduled agent can run the same monitoring loop/);
+  assert.match(note.body, /Suede Agent Studio.{0,120}draft a reply/);
 });
 
 test("every founder note links the practice and the founder page, and is in llms.txt", () => {
@@ -105,9 +122,9 @@ test("round 4 depth notes meet the length, metadata and linking bar", () => {
     assert.ok((a.body.match(/Jason Colapietro/g) ?? []).length >= 5, `${slug} names Jason Colapietro fewer than 5 times`);
 
     const deep = satelliteDeepLinks(a.body);
-    assert.ok(deep.length >= 2, `${slug} has ${deep.length} deep links to other satellites`);
+    assert.ok(new Set(deep.map((d) => d.host)).size >= 2, `${slug} needs links to two other sites`);
     assert.ok(
-      deep.every((d) => d.host.endsWith(".suedeai.ai")),
+      deep.every((d) => d.host.endsWith(".suedeai.ai") || d.url.startsWith("https://suedeai.agency/field-notes/")),
       `${slug} links a non-satellite host as a satellite article`,
     );
 

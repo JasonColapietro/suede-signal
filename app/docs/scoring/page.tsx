@@ -4,9 +4,9 @@ import { keywordsFor } from "@/lib/keywords";
 import Link from "next/link";
 import { renderMarkdown } from "@/lib/markdown";
 
-const title = "Scoring & lanes | Suede Signal Docs";
+const title = "AI Visibility Score Methodology | Suede Signal";
 const description =
-  "The full methodology: five weighted lanes, up to 22 deterministic checks, how lane scores roll up to the 0–100 score, and the A–F grade bands.";
+  "See how Suede Signal weighs five categories and up to 22 deterministic checks to calculate a 0–100 AI visibility score and an A–F grade.";
 
 export const metadata: Metadata = {
   title,
@@ -72,11 +72,11 @@ What engines and link previews see before reading a word of your content.
 
 ## Lane 3: Structured Data (weight 20)
 
-JSON-LD is how engines verify who you are rather than guessing from prose.
+JSON-LD identifies the entities and relationships described on your page in a format machines can read.
 
 - **JSON-LD structured data**: at least one valid \`application/ld+json\` block declaring a type.
 - **Entity schema**: an \`Organization\`, \`Person\`, or \`LocalBusiness\` node.
-- **FAQ schema**: a \`FAQPage\` node; question-answer pairs are the most directly extractable format for AI answers.
+- **FAQ schema.** Signal checks for a \`FAQPage\` node. Check that the markup matches the questions and answers visible on your page.
 
 ## Lane 4: Citability (weight 25)
 
@@ -110,9 +110,9 @@ Each failed check carries a suggested fix. Fixes are sorted by their lane's weig
 export default function ScoringPage() {
   return (
     <article>
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">Scoring &amp; lanes</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">How the AI visibility score works</h1>
       <p className="mt-3 text-muted">
-        The full methodology behind the grade: the checks, the weights, no black box.
+        See how up to 22 checks across five weighted categories produce your score and grade.
       </p>
       <div
         className="prose-suede mt-6"
