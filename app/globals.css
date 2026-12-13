@@ -144,8 +144,16 @@ body {
   font-size: 0.83rem;
   line-height: 1.6;
 }
-.prose-suede table {
+.prose-suede .table-scroll {
   margin: 1.2rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose-suede .table-scroll:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+.prose-suede table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
