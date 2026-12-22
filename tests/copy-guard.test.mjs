@@ -137,7 +137,7 @@ test("root JSON-LD Organization declares the canonical name", () => {
 });
 
 test("the company's alternate names are exactly Suede AI and Suede Labs", () => {
-  for (const file of orgFiles) {
+  for (const file of [...orgFiles, ...publicFiles()]) {
     const src = readFileSync(file, "utf8");
     for (const [, list] of src.matchAll(/(?:"alternateName"|alternateName):\s*(\[[^\]]*\])/g)) {
       const names = JSON.parse(list);
