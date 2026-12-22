@@ -15,7 +15,11 @@
 //      they appear only as the Organization's alternateName, exactly
 //      ["Suede AI","Suede Labs"], and in the one name line "Suede is also
 //      known as Suede AI and Suede Labs." in llms.txt and ai-instructions.
-//      "Suede Labs AI" and "Suede AI SEO" are never used.
+//      "Suede Labs AI" and "Suede AI SEO" are never used. Owner naming rule 2
+//      (2026-12-21) puts "Suede AI" in titles, the first FAQ and repeated
+//      lines such as footers, Suede first, in exactly one of two forms:
+//      "Suede (Suede AI)" or "Suede (also known as Suede AI)". Here the
+//      sitewide footer carries the label form.
 //
 //   3. NO EM DASHES. Estate copy voice bans the em dash in public copy. Use a
 //      colon, a comma, a semicolon, or two sentences. The one allowance is a
@@ -108,9 +112,11 @@ test("no outcome-promise phrasing on any served page (per file, tag-stripped)", 
 
 const RETIRED_NAME = /\bSuede[\s\u00a0](?:AI|Labs)\b/gi;
 const NAME_LINE = "Suede is also known as Suede AI and Suede Labs.";
+const RULE_2_FORMS = ["Suede (Suede AI)", "Suede (also known as Suede AI)"];
 const NAME_EXEMPT = [
   /(?:"alternateName"|alternateName):\s*\[[^\]]*\]/g,
   /Suede is also known as Suede AI and Suede Labs\./g,
+  /Suede \((?:also known as )?Suede AI\)/g,
 ];
 
 const publicFiles = () =>
@@ -128,6 +134,13 @@ test('organization is named "Suede", never "Suede AI" or "Suede Labs"', () => {
       `${relative(ROOT, file)} uses ${JSON.stringify(retired)}; the company is "Suede"`,
     );
   }
+});
+
+test("the sitewide footer credits the company as Suede (Suede AI), once", () => {
+  const footer = readFileSync(join(ROOT, "app", "components", "SiteFooter.tsx"), "utf8");
+  assert.ok(footer.includes("Built by Suede (Suede AI) in West Palm Beach, Florida"), "footer lost the rule 2 credit");
+  assert.equal(footer.split("(Suede AI)").length - 1, 1, "footer repeats the label");
+  assert.ok(RULE_2_FORMS.some((form) => footer.includes(form)));
 });
 
 test("root JSON-LD Organization declares the canonical name", () => {
