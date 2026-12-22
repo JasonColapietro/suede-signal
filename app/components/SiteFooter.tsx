@@ -82,7 +82,7 @@ export function SiteFooter() {
           id="built-by-suede-ai"
           className="text-xs font-semibold tracking-wide text-muted uppercase"
         >
-          Built by Suede in West Palm Beach, Florida
+          Built by Suede (Suede AI) in West Palm Beach, Florida
         </h2>
         <p className="mt-2">
           Built by{" "}
