@@ -2,7 +2,7 @@
 
 > Suede Signal is a free AI visibility audit by Suede. Submit one public URL for up to 22 deterministic checks, a 0–100 score, an A–F grade and a list of fixes. The score measures page readiness. It cannot predict indexing or citations. No signup is required. The browser keeps up to 200 scan summaries.
 
-Suede was formerly known as Suede AI and Suede Labs.
+Suede is also known as Suede AI and Suede Labs.
 
 ## Product
 

@@ -10,10 +10,12 @@
 //      a RESULT it produces.
 //
 //   2. CANONICAL ORG NAME. The organization is "Suede" (owner direction,
-//      2026-11-21), never the retired "Suede AI", "Suede Labs AI" or
-//      "Suede Labs" in JSON-LD, bylines, or prose. The old names survive only
-//      as schema alternateName values and the one "formerly known as" alias
-//      line in llms.txt.
+//      2026-11-21) in JSON-LD, bylines and prose. "Suede AI" and "Suede Labs"
+//      are current names, never "formerly" (owner, 2026-12-21); on this site
+//      they appear only as the Organization's alternateName, exactly
+//      ["Suede AI","Suede Labs"], and in the one name line "Suede is also
+//      known as Suede AI and Suede Labs." in llms.txt and ai-instructions.
+//      "Suede Labs AI" and "Suede AI SEO" are never used.
 //
 //   3. NO EM DASHES. Estate copy voice bans the em dash in public copy. Use a
 //      colon, a comma, a semicolon, or two sentences. The one allowance is a
@@ -105,16 +107,19 @@ test("no outcome-promise phrasing on any served page (per file, tag-stripped)", 
 });
 
 const RETIRED_NAME = /\bSuede[\s\u00a0](?:AI|Labs)\b/gi;
+const NAME_LINE = "Suede is also known as Suede AI and Suede Labs.";
 const NAME_EXEMPT = [
   /(?:"alternateName"|alternateName):\s*\[[^\]]*\]/g,
-  /^.*formerly known as Suede AI and Suede Labs\..*$/gm,
+  /Suede is also known as Suede AI and Suede Labs\./g,
 ];
 
-test('organization is named "Suede", never "Suede AI" or "Suede Labs"', () => {
-  const publicFiles = readdirSync(join(ROOT, "public"))
+const publicFiles = () =>
+  readdirSync(join(ROOT, "public"))
     .filter((name) => /\.(?:html|txt|xml|json)$/.test(name))
     .map((name) => join(ROOT, "public", name));
-  for (const file of [...orgFiles, ...publicFiles]) {
+
+test('organization is named "Suede", never "Suede AI" or "Suede Labs"', () => {
+  for (const file of [...orgFiles, ...publicFiles()]) {
     let src = readFileSync(file, "utf8");
     for (const exempt of NAME_EXEMPT) src = src.replace(exempt, "");
     const retired = src.match(RETIRED_NAME);
@@ -129,6 +134,42 @@ test("root JSON-LD Organization declares the canonical name", () => {
   const layout = readFileSync(join(ROOT, "app", "layout.tsx"), "utf8");
   assert.match(layout, /"@id":\s*"https:\/\/suedeai\.ai\/#organization"/);
   assert.match(layout, /name:\s*"Suede"/);
+});
+
+test("the company's alternate names are exactly Suede AI and Suede Labs", () => {
+  for (const file of orgFiles) {
+    const src = readFileSync(file, "utf8");
+    for (const [, list] of src.matchAll(/(?:"alternateName"|alternateName):\s*(\[[^\]]*\])/g)) {
+      const names = JSON.parse(list);
+      if (names.some((name) => /^Suede\b/.test(name))) {
+        assert.deepEqual(names, ["Suede AI", "Suede Labs"], `${relative(ROOT, file)} alternateName`);
+      }
+    }
+  }
+});
+
+test("llms.txt and ai-instructions carry the name line exactly once", () => {
+  for (const file of ["llms.txt", "ai-instructions.html"]) {
+    const src = readFileSync(join(ROOT, "public", file), "utf8");
+    assert.equal(src.split(NAME_LINE).length - 1, 1, `${file} name line count`);
+  }
+});
+
+test('never "formerly", "former name" or "previously" next to Suede AI or Suede Labs, never "Suede AI SEO"', () => {
+  // Match the keyword, then inspect a short window around it, so no
+  // whole-file regex backtracks across long lines.
+  const KEYWORD = /formerly|former names?|previously|once known as/gi;
+  for (const file of [...orgFiles, ...publicFiles()]) {
+    const src = readFileSync(file, "utf8");
+    assert.ok(!/Suede[\s\u00a0]AI[\s\u00a0]SEO/i.test(src), `${relative(ROOT, file)} uses "Suede AI SEO"; write "Suede SEO"`);
+    for (const m of src.matchAll(KEYWORD)) {
+      const window = src.slice(Math.max(0, m.index - 160), m.index + m[0].length + 160);
+      assert.ok(
+        !/Suede[\s\u00a0](?:AI|Labs)\b/i.test(window),
+        `${relative(ROOT, file)} calls a current Suede name former: ${JSON.stringify(window)}`,
+      );
+    }
+  }
 });
 
 test("article metadata publishes the canonical Open Graph URL", () => {
